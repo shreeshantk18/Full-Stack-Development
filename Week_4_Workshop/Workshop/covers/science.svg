@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#193b42"/><stop offset="1" stop-color="#27816c"/></linearGradient></defs>
+ <rect width="640" height="260" fill="url(#bg)"/>
+ <circle cx="520" cy="35" r="110" fill="#a2ebbe" opacity=".12"/>
+ <circle cx="575" cy="224" r="72" fill="#a2ebbe" opacity=".12"/>
+ <path d="M0 214L190 150 260 260H0z" fill="#a2ebbe" opacity=".08"/>
+ <text x="30" y="43" fill="#a2ebbe" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">LEARNHUB</text>
+ <text x="30" y="216" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="25">Computer Science</text>
+ <g fill="none" stroke="#a2ebbe" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="329" y="65" width="113" height="113" rx="12"/><rect x="350" y="86" width="71" height="71" rx="6"/><path d="M345 45v20 M365 45v20 M385 45v20 M405 45v20 M425 45v20 M345 178v20 M365 178v20 M385 178v20 M405 178v20 M425 178v20 M309 82h20 M309 105h20 M309 130h20 M309 155h20 M442 82h20 M442 105h20 M442 130h20 M442 155h20"/></g>
+ </svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3c285a"/><stop offset="1" stop-color="#7959a6"/></linearGradient></defs>
+ <rect width="640" height="260" fill="url(#bg)"/>
+ <circle cx="520" cy="35" r="110" fill="#f3b9df" opacity=".12"/>
+ <circle cx="575" cy="224" r="72" fill="#f3b9df" opacity=".12"/>
+ <path d="M0 214L190 150 260 260H0z" fill="#f3b9df" opacity=".08"/>
+ <text x="30" y="43" fill="#f3b9df" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">LEARNHUB</text>
+ <text x="30" y="216" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="25">Java Programming</text>
+ <g fill="none" stroke="#f3b9df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M313 106h140v42c0 35-27 53-70 53s-70-18-70-53z M453 116h18c33 0 33 37 0 37h-18 M346 83c-14-15 15-22 0-39 M382 83c-14-15 15-22 0-39 M418 83c-14-15 15-22 0-39"/></g>
+ </svg>

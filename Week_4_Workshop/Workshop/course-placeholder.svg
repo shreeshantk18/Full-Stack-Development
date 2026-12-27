@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <rect width="640" height="320" rx="16" fill="#e5f1f4"/>
+  <g fill="none" stroke="#3c7180" stroke-width="9" stroke-linejoin="round">
+    <path d="M320 105c-42-25-85-28-130-13v112c45-15 88-12 130 13 42-25 85-28 130-13V92c-45-15-88-12-130 13Z"/>
+    <path d="M320 105v112"/>
+  </g>
+  <text x="320" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#3c7180">LearnHub</text>
+</svg>

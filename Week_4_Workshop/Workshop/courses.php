@@ -44,7 +44,7 @@ $courses = $stmt->fetchAll();
 <?php if (!$courses): ?><p>No records found.</p><?php endif; ?>
 <?php foreach ($courses as $c): ?>
 <article class="course-card">
-<?php if ($c['image_url']): ?><img class="course-image" src="<?= escapeText($c['image_url']) ?>" alt="<?= escapeText($c['image_alt']) ?>"><?php endif; ?>
+<?php if ($c['image_url']): ?><img class="course-image" onerror="this.onerror=null;this.src='course-placeholder.svg'" src="<?= escapeText($c['image_url']) ?>" alt="<?= escapeText($c['image_alt']) ?>"><?php endif; ?>
 <span class="card-category"><?= escapeText($c['category_name']) ?> · <?= escapeText($c['level']) ?></span>
 <h2><?= escapeText($c['course_title']) ?></h2><p><?= escapeText($c['description']) ?></p>
 <p><?= (int)$c['duration_weeks'] ?> weeks</p>

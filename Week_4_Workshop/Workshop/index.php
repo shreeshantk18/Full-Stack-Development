@@ -32,7 +32,6 @@ $totalWeeks = getTotalWeeks($featuredCourses);
         <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="courses.php">Courses</a>
-            <a href="add.php">Add Course</a>
             <a href="resources.php">Resources</a>
             <a href="#media">Learning Media</a>
             <a href="#about">About</a>
@@ -83,15 +82,15 @@ $totalWeeks = getTotalWeeks($featuredCourses);
     </section>
 
     <!-- COURSES: generated from the PHP array -->
-    <section class="section" id="courses"><div class="section-heading"><span class="eyebrow">WHAT YOU CAN LEARN</span><h2>Explore Our Courses</h2><p>Develop valuable skills with our learning topics.</p></div><div class="course-container">
-    <?php foreach ($featuredCourses as $course): ?><article class="course-card"><img class="course-image" src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>"><span class="card-category"><?= htmlspecialchars(strtoupper($course["category"]["Name"]), ENT_QUOTES, "UTF-8") ?> · <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?></span><h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3><p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p><a href="courses.php" class="card-link">Explore courses <span>→</span></a>
+    <section class="section" id="courses"><div class="section-heading"><span class="eyebrow">WHAT YOU CAN LEARN</span><h2>Explore Our Courses</h2><p>Develop valuable skills with our learning topics.</p></div><?php if (isset($_GET['added'])): ?><p class="course-notice">Course added successfully.</p><?php endif; ?><div class="course-section-actions"><a href="add.php" id="open-add-course" class="primary-button">Add Course</a></div><div class="course-container">
+    <?php foreach ($featuredCourses as $course): ?><article class="course-card"><img class="course-image" onerror="this.onerror=null;this.src='course-placeholder.svg'" src="<?= htmlspecialchars($course["image"] ?: "course-placeholder.svg", ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>"><span class="card-category"><?= htmlspecialchars(strtoupper($course["category"]["Name"]), ENT_QUOTES, "UTF-8") ?> · <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?></span><h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3><p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p><a href="courses.php" class="card-link">Explore courses <span>→</span></a>
     <div class="course-actions">
       <a class="card-link" href="edit.php?id=<?= (int)$course['id'] ?>">Edit</a>
       <a class="card-link" href="delete.php?id=<?= (int)$course['id'] ?>">Delete</a>
     </div></article><?php endforeach; ?>
     </div></section>
     <section class="section summary-section" id="beginner-courses"><div class="section-heading"><span class="eyebrow">START HERE</span><h2>Beginner Courses</h2><p>Courses designed for learners who are just getting started.</p></div><div class="course-container">
-    <?php foreach ($beginnerCourses as $course): ?><article class="course-card"><img class="course-image" src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>"><span class="card-category"><?= htmlspecialchars(strtoupper($course["category"]["Name"]), ENT_QUOTES, "UTF-8") ?></span><h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3><p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p><span class="course-duration"><?= htmlspecialchars(formatDuration((int)$course["category"]["Length"]), ENT_QUOTES, "UTF-8") ?></span>
+    <?php foreach ($beginnerCourses as $course): ?><article class="course-card"><img class="course-image" onerror="this.onerror=null;this.src='course-placeholder.svg'" src="<?= htmlspecialchars($course["image"] ?: "course-placeholder.svg", ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>"><span class="card-category"><?= htmlspecialchars(strtoupper($course["category"]["Name"]), ENT_QUOTES, "UTF-8") ?></span><h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3><p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p><span class="course-duration"><?= htmlspecialchars(formatDuration((int)$course["category"]["Length"]), ENT_QUOTES, "UTF-8") ?></span>
     <div class="course-actions">
       <a class="card-link" href="edit.php?id=<?= (int)$course['id'] ?>">Edit</a>
       <a class="card-link" href="delete.php?id=<?= (int)$course['id'] ?>">Delete</a>
@@ -334,7 +333,6 @@ $totalWeeks = getTotalWeeks($featuredCourses);
             <div class="footer-links">
                 <a href="#home">Home</a>
                 <a href="courses.php">Courses</a>
-            <a href="add.php">Add Course</a>
                 <a href="resources.php">Resources</a>
                 <a href="#media">Learning Media</a>
             </div>
@@ -426,6 +424,25 @@ $totalWeeks = getTotalWeeks($featuredCourses);
         });
     </script>
 
+
+<?php
+$inModal = true;
+$categories = courseCategories($pdo);
+$values = courseValues([]);
+$heading = 'Add course';
+$button = 'Add course';
+?>
+<dialog id="add-course-dialog" class="course-dialog">
+  <div class="dialog-heading"><h2>Add Course</h2><button type="button" id="close-add-course" aria-label="Close">×</button></div>
+  <?php require __DIR__ . '/course-fields.php'; ?>
+</dialog>
+<script>
+const dialog = document.getElementById('add-course-dialog');
+document.getElementById('open-add-course').addEventListener('click', function(event) {
+  if (typeof dialog.showModal === 'function') { event.preventDefault(); dialog.showModal(); }
+});
+document.getElementById('close-add-course').addEventListener('click', () => dialog.close());
+</script>
 </body>
 </html>
 

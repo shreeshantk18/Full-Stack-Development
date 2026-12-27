@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = courseErrors($values, $categories);
     if (!$errors) {
         saveCourse($pdo, $values);
-        header('Location: courses.php');
+        header('Location: index.php?added=1#courses');
         exit;
     }
 }
